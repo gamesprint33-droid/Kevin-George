@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin George</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@400;600&family=Satisfy&family=Merriweather:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #000;
+      color: #f5c542; /* Gold text */
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.9);
+      border-bottom: 1px solid #f5c542;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #f5c542;
+      letter-spacing: 2px;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 0 12px rgba(245,197,66,0.6);
+      white-space: nowrap;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #f5c542;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: #f5c542;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+
+    nav ul li a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* SECTIONS */
+    section {
+      min-height: 100vh;
+      width: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 20px 20px;
+    }
+
+    section.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HOME */
+    #home h1 {
+      font-family: 'Satisfy', cursive;
+      font-size: 3rem;
+      line-height: 1.5;
+      background: linear-gradient(90deg, #f5c542, #ffd966, #f5c542);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 12px rgba(245,197,66,0.6), 0 0 18px rgba(245,197,66,0.4);
+      animation: shimmer 3.5s linear infinite, floaty 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.04); }
+    }
+
+    /* OTHER SECTIONS */
+    #about, #profession, #contact {
+      max-width: 750px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin: 0 auto;
+      font-family: 'Merriweather', serif;
+    }
+
+    #about h2, #profession h2, #contact h2 {
+      margin-bottom: 20px;
+      color: #fff;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(245,197,66,0.5);
+    }
+
+    .quote {
+      margin-top: 20px;
+      font-family: 'Satisfy', cursive;
+      font-size: 1.6rem;
+      color: #f5c542;
+      text-shadow: 0 0 12px rgba(245,197,66,0.8);
+    }
+
+    #contact p { margin: 10px 0; }
+    a { color: #f5c542; }
+
+    /* 📱 RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+      nav ul { gap: 18px; }
+      #home h1 { font-size: 2.6rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 10px;
+        width: 100%;
+      }
+      nav ul li a { font-size: 0.95rem; }
+      #home h1 { font-size: 2.2rem; }
+      #about, #profession, #contact { font-size: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      nav .logo { font-size: 1.2rem; }
+      #home h1 { font-size: 1.8rem; line-height: 1.4; }
+      #about h2, #profession h2, #contact h2 { font-size: 1.6rem; }
+      .quote { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Kevin Here...</div>
+    <ul>
+      <li><a href="#" onclick="showSection('home')">Home</a></li>
+      <li><a href="#" onclick="showSection('about')">About Me</a></li>
+      <li><a href="#" onclick="showSection('profession')">Profession</a></li>
+      <li><a href="#" onclick="showSection('contact')">Contact Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- SECTIONS -->
+  <section id="home" class="active">
+    <h1>
+      Here Is All About Meeee... <br>
+      You Are In The Right Place!
+    </h1>
+  </section>
+
+  <section id="about">
+    <div>
+      <h2>About Me</h2>
+      <p>
+        My name is Kevin George, proudly from Kerala, India’s <i>God’s Own Country</i>.  
+        I’m deeply passionate about technology — whether it’s creating apps, building software,  
+        or exploring AI-driven solutions. Outside the digital world, I enjoy playing video games,  
+        experimenting with new tech ideas, and pursuing creativity.  
+      </p>
+      <p class="quote">“The Digital World Is My Playground.”</p>
+    </div>
+  </section>
+
+  <section id="profession">
+    <div>
+      <h2>My Profession</h2>
+      <p>
+        I work in the field of Software Development, with expertise spanning  
+        App Development, AI Development, and Business Studies.  
+        My professional goal is to merge creativity and technology to create impactful solutions  
+        that inspire and empower others.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div>
+      <h2>Contact Me</h2>
+      <p>Email: <a href="mailto:kevingeorge9911@gmail.com">kevin_george190@gmail.com</a></p>
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
